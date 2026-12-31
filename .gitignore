@@ -1,0 +1,13 @@
+# Never commit game material or credentials
+main
+main-modified
+*.nsp
+*.nsz
+*.xci
+*.nca
+*.tik
+*.cert
+*.keys
+exefs/
+romfs/
+__pycache__/
