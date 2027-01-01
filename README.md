@@ -6,7 +6,22 @@ Custom local co-op layouts for the Nintendo Switch version of Resident Evil: Rev
 - Main NSO Build ID: `D69BCA484713BAA11285CF91DF0C0368`
 
 
-## v0.3 — HUD and damage overlay (experimental)
+## v0.4 — Owner-aware HUD (latest)
+
+v0.4 fixes the prior misplaced reticle and resource indicators by using the native authored GUI canvas and each player's camera pane. Native targeting and projectile logic are unchanged. The earlier red damage overlay suppression and live layout toggle remain.
+
+```sh
+python3 -m pip install lz4
+python3 make_hud_v04.py ./main ./RERev2-HUD-v0.4/exefs/main
+```
+
+Use your own already-extracted original **1.0.2** main. Disable older IPS and replacements; install only the generated `exefs/main` for this title, then fully relaunch. **L + R + Minus** cycles Original → Top/bottom → Left/right. The generator was verified byte-for-byte against the locally generated build and the hooks passed 4,168 isolated ARM64 checks. The project owner gave positive feedback, but a detailed hardware validation report is not available. Gameplay compatibility is not guaranteed.
+
+[ARM64 source](./hud04.s) · [Reusable HUD porting notes for RE5/RE6](./HUD_PORTING_NOTES.md)
+
+**Русский:** v0.4 — последняя версия, получена положительная обратная связь владельца; детального отчёта о тестировании на консоли пока нет. Изменена привязка визуального прицела и индикаторов к области своего игрока. Стрельба не изменена, красный экран урона отключён. Устанавливай только один `exefs/main`. Для отката убери мод. Полный игровой файл в репозитории не распространяется.
+
+## v0.3 — HUD and damage overlay (historical, superseded by v0.4)
 
 The new local generator keeps v0.2's live layout switching and adapts the GUI to the selected pane. It corrects the position and clipping of supported HUD elements, anchors weapon/ammo and healing indicators towards the lower-right of each pane, and stretches screen fades over the pane. The red GUI damage overlay is intentionally disabled. World-projected indicators remain native.
 
