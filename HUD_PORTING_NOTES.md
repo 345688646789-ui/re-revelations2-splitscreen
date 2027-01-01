@@ -19,4 +19,13 @@ Reference implementation: RE Revelations 2 v1.0.2, v0.4. The project owner gave 
 - Tested main SHA-256: fc60231104035fcfa0eb8b90cb6eb329e01f2aeaaee996b6e2c6c7226abe7c24.
 - The RE5/RE6 versions are not yet analyzed or tested. Apply this methodology independently; don't carry over Rev2 addresses.
 
+## Regression gates discovered after v0.4
+
+- Stock [RE5 and RE6 already support offline split-screen on Switch](https://www.nintendo.com/jp/topics/article/3f5e3c88-e59c-11e9-b641-063b7ac45a6d). Start with an unmodified capture of the same scene, display mode, character pair and resolution; the objective is improved presentation, not adding P2 or changing network modes.
+- Only transform player-owned HUD elements. Leave shared or unclassified screens in their native placement until their actual render context and ownership have been verified.
+- Explicit transition test A: gameplay → death/continue → loading → gameplay. The entire death text and loading hint must be readable at normal proportions.
+- Explicit transition test B: gameplay → weapon upgrade/workbench → child panel or weapon selection → gameplay. Menus must fit the screen and controls must remain usable.
+- After each return to gameplay, recheck moving reticle/impact correspondence and the ownership of ammunition/health indicators. Test both split orientations and handheld/docked output separately.
+- Owner feedback on v0.4 identified clipped death, loading and workbench screens. The cumulative local v0.4.2 candidate excludes 17 shared screen classes from the HUD transform, preserving other v0.4 instructions. 5,392 isolated ARM64 scenarios passed; on-console verification of v0.4.2 remains pending. Earlier screenshots refer to the old build, not a confirmed v0.4.2 failure.
+
 The repository contains only mod source/generator and patch-related documentation. Do not publish original or replacement executables, game assets, keys, saves or ROM dumps.
