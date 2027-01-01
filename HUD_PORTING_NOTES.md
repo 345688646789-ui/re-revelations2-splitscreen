@@ -1,6 +1,6 @@
 # Split-screen HUD porting notes (RE5 / RE6)
 
-Reference implementation: RE Revelations 2 v1.0.2, v0.4. The project owner reported the new build working perfectly on Switch 2 on 2027-01-01. The report is gameplay feedback, not exhaustive coverage.
+Reference implementation: RE Revelations 2 v1.0.2, v0.4. The project owner gave positive feedback on 2027-01-01. No detailed hardware validation report is available; complete gameplay coverage is not established.
 
 ## Reusable approach
 - Identify each title/version/Build ID and hash the user's own source NSO. Never reuse absolute offsets or class tables between titles.
