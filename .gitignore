@@ -15,5 +15,5 @@ __pycache__/
 # Locally generated replacement or original dumps
 main.original
 candidate.main
-*HUD-v0.3.zip
-RERev2-HUD-v0.3/
+*HUD-v*.zip
+RERev2-HUD-v*/
