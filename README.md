@@ -5,6 +5,26 @@ Custom local co-op layouts for the Nintendo Switch version of Resident Evil: Rev
 - Title ID: `010095300212A000`
 - Main NSO Build ID: `D69BCA484713BAA11285CF91DF0C0368`
 
+
+## v0.3 — HUD and damage overlay (experimental)
+
+The new local generator keeps v0.2's live layout switching and adapts the GUI to the selected pane. It corrects the position and clipping of supported HUD elements, anchors weapon/ammo and healing indicators towards the lower-right of each pane, and stretches screen fades over the pane. The red GUI damage overlay is intentionally disabled. World-projected indicators remain native.
+
+**Installation** (your own already-extracted original `main`, exact version 1.0.2):
+
+```sh
+python3 -m pip install lz4
+python3 make_hud_v03.py ./main ./RERev2-HUD-v0.3/exefs/main
+```
+
+Disable any old v0.1 IPS and remove the previous v0.2 replacement. Install only the generated `exefs/main` for this title using your compatible mod manager; fully close and relaunch the game. Press **L + R + Minus** on player 1's controller to cycle Original → Top/bottom → Left/right → Original. The selection resets when the game closes. To roll back, remove this replacement and restore your earlier mod or use the original game.
+
+The generator refuses an unsupported original or an existing output path. The included [ARM64 assembly](./hud03.s) documents the HUD hooks; the [generator](./make_hud_v03.py) contains only the authored patch payload, not the game's executable. It was checked against the locally built v0.3 file byte for byte. The runtime changes passed 486 isolated ARM64 test cases, **not an actual Switch 2 gameplay test**. Aim accuracy, all HUD elements, transitions and compatibility on console still require testing.
+
+### v0.3 по-русски
+
+Новая версия исправляет позиционирование и обрезку поддерживаемых элементов интерфейса в обеих раскладках, в том числе индикаторов патронов и лечения, адаптирует затемнение к области игрока и отключает красную рамку урона. Старые IPS и предыдущий `exefs/main` должны быть отключены. Создай новый файл командой выше из собственного оригинального `main` версии 1.0.2. Установи только полученную папку `exefs`, затем запусти игру. L + R + минус переключает три раскладки; выбранный режим действует до закрытия игры. Полноценная проверка на Switch 2 ещё впереди.
+
 ## v0.1 — Fixed layouts
 
 [Download the IPS patch archive](./RE-Revelations2-1.0.2-SplitScreen-v0.1.zip). It contains two alternatives:
